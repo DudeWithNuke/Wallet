@@ -1,0 +1,28 @@
+@baseUrl = http://localhost:8080
+@walletId = 11111111-1111-1111-1111-111111111111
+
+### Wallet balance
+// @no-log
+GET {{baseUrl}}/api/v1/wallets/{{walletId}}
+
+### Deposit
+// @no-log
+POST {{baseUrl}}/api/v1/wallet
+Content-Type: application/json
+
+{
+  "walletId": "{{walletId}}",
+  "operationType": "DEPOSIT",
+  "amount": 500
+}
+
+### Withdraw
+// @no-log
+POST {{baseUrl}}/api/v1/wallet
+Content-Type: application/json
+
+{
+  "walletId": "{{walletId}}",
+  "operationType": "WITHDRAW",
+  "amount": 200
+}
